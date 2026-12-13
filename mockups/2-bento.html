@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 2 · Bento</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--card:#15151c;--line:#26262f;--text:#f2f2f5;--mute:#9a9aa6;--lime:#c6ff4a;--violet:#8b7cff;--peach:#ffb86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 28px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+nav b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.t.c6{grid-column:span 6}.t.c4{grid-column:span 4}.t.c3{grid-column:span 3}.t.c8{grid-column:span 8}.t.c12{grid-column:span 12}
+.t.r2{grid-row:span 2}.t.r3{grid-row:span 3}.t.r4{grid-row:span 4}
+.label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+h1 span{color:var(--lime)}
+.sub{color:var(--mute);font-size:17px;max-width:520px;margin:0 0 22px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;background:var(--lime);color:#000;font-weight:700;text-decoration:none;font-size:14px;margin-right:8px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.photo{padding:0}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stat b{font-size:46px;line-height:1;letter-spacing:-.03em;display:block;margin-bottom:6px}
+.stat span{color:var(--mute);font-size:13px}
+.proj{padding:0;display:flex;flex-direction:column}
+.proj img,.proj video{width:100%;flex:1;object-fit:cover;min-height:0;display:block;background:#000}
+.proj .cap{padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.proj h3{margin:0;font-size:17px}
+.proj small{color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:11px;white-space:nowrap}
+.accent-violet{background:linear-gradient(135deg,#2a2452,#15151c)}
+.accent-peach{background:linear-gradient(135deg,#3a2a1a,#15151c)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;margin:0 6px 6px 0;color:#ddd}
+.now li{display:flex;gap:10px;margin:0 0 10px;list-style:none;padding:0;font-size:14px}
+.now ul{padding:0;margin:0}
+.now .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);margin-top:7px;flex:none;box-shadow:0 0 12px var(--lime)}
+.big-link{font-size:clamp(22px,3vw,38px);font-weight:700;letter-spacing:-.02em;text-decoration:none;color:var(--text);display:block}
+.big-link:hover{color:var(--peach)}
+.marquee{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;padding:14px 0 0}
+.watch{display:flex;align-items:center;justify-content:center;height:100%}
+.watch div{width:120px;height:150px;border-radius:30px;border:3px solid #333;background:#000;position:relative;box-shadow:inset 0 0 0 6px #1b1b22}
+.watch div::after{content:"12:48";position:absolute;inset:0;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:24px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:110px}.t.c8,.t.c12{grid-column:span 6}.t.c3{grid-column:span 3}.t.c4{grid-column:span 6}.t.c6{grid-column:span 6}}
+.watchbox{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2b2340,#141022);aspect-ratio:16/10;min-height:240px}.wface{width:118px;height:150px;border-radius:28px;background:#000;border:4px solid #3a3a46;box-shadow:inset 0 0 0 6px #17171f,0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;color:#c6ff4a}.wface span{font-size:26px}.wface small{font-size:10px;color:#8fb3d9;margin-top:4px}*{min-width:0}img,video{max-width:100%}body{overflow-x:clip}</style></head><body><div class="wrap">
+<nav><b>bryan.bermudez</b><span>projects / skills / resume.pdf / contact</span></nav>
+<div class="grid">
+  <div class="t c8 r4">
+    <p class="label">Software engineer · Florida Tech '27</p>
+    <h1>I write firmware for watches, servers for my house, and <span>a galaxy</span> for my game.</h1>
+    <p class="sub">End-to-end builder: hardware, systems, graphics and games. New-grad roles from May 2027. Melbourne, FL, or remote.</p>
+    <a class="btn" href="#">See projects</a><a class="btn ghost" href="#">Resume PDF</a>
+  </div>
+  <div class="t c4 r4 photo"><img src="../assets/headshot.jpg" alt=""></div>
+
+  <div class="t c3 r1 stat"><b>4<small style="font-size:20px">d</small></b><span>battery, smart watch v2</span></div>
+  <div class="t c3 r1 stat"><b>10k</b><span>generated star systems</span></div>
+  <div class="t c3 r1 stat"><b>~100</b><span>LLM answers graded / week</span></div>
+  <div class="t c3 r1 stat"><b>EN·ES</b><span>fluent in both</span></div>
+
+  <div class="t c6 r3 proj"><img src="../assets/projects/armament-title.webp" alt=""><div class="cap"><h3>Armament RPG · Godot sandbox game, solo</h3><small>GAMES · AURORA (DEV NAME)</small></div></div>
+  <div class="t c3 r3 proj accent-violet"><div class="watch"><div></div></div><div class="cap"><h3>Bluetooth Smart Watch</h3><small>ESP32 · C++</small></div></div>
+  <div class="t c3 r3 proj"><video src="../assets/projects/camera-trajectory.mp4" poster="../assets/projects/camera-trajectory-poster.png" muted loop playsinline></video><div class="cap"><h3>SE(3) camera paths</h3><small>GRAPHICS</small></div></div>
+
+  <div class="t c4 r2 now"><p class="label">Now</p><ul><li><span class="dot"></span>Senior design: Home Network Solutions, Bash installers &amp; auth</li><li><span class="dot"></span>Shipping Armament alpha builds</li><li><span class="dot"></span>Training LLMs at Handshake AI</li></ul></div>
+  <div class="t c4 r2"><p class="label">Toolbox</p><span class="pill">C/C++</span><span class="pill">Python</span><span class="pill">GDScript</span><span class="pill">Bash</span><span class="pill">JavaScript</span><span class="pill">ESP32</span><span class="pill">Bluetooth</span><span class="pill">Linux</span><span class="pill">Godot</span><span class="pill">OpenGL</span><span class="pill">Git</span><span class="pill">Ollama</span></div>
+  <div class="t c4 r2 proj accent-peach"><img src="../assets/projects/raytracer.png" alt=""><div class="cap"><h3>Ray Tracer</h3><small>GRAPHICS</small></div></div>
+
+  <div class="t c3 r2 proj"><img src="../assets/projects/hns.png" alt=""><div class="cap"><h3>Home Network Solutions</h3><small>SYSTEMS</small></div></div>
+  <div class="t c3 r2 proj"><img src="../assets/projects/space-carving.png" alt=""><div class="cap"><h3>Space carving</h3><small>GRAPHICS</small></div></div>
+  <div class="t c3 r2 proj"><video src="../assets/projects/robot-evacuation.mp4" poster="../assets/projects/robot-evacuation-poster.png" muted loop playsinline></video><div class="cap"><h3>Robot-arm kinematics</h3><small>GRAPHICS</small></div></div>
+  <div class="t c3 r2 proj"><img src="../assets/projects/semaphores.png" alt=""><div class="cap"><h3>OS/161 semaphores</h3><small>SYSTEMS</small></div></div>
+
+  <div class="t c12 r1" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap"><a class="big-link" href="#">bryanbermudezpeppery@gmail.com →</a><span class="marquee">github.com/Bryan1Bermudez · linkedin · resume.pdf · open to work May 2027</span></div>
+</div></div></body></html>

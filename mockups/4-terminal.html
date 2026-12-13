@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 4 · Workbench</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--mute:#8b949e;--green:#3fb950;--blue:#58a6ff;--orange:#f0883e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 Geist,system-ui,sans-serif}
+.mono{font-family:"Geist Mono",monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 0;font-family:"Geist Mono",monospace;font-size:13px}
+aside .who{padding:0 18px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+aside .who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+aside .who b{display:block;font-size:13px}aside .who span{color:var(--green);font-size:11px}
+aside ul{list-style:none;margin:0;padding:12px 0}
+aside li{padding:5px 18px;color:var(--mute);white-space:nowrap}
+aside li.dir{color:var(--text)}
+aside li.file{padding-left:34px}
+aside li.open{color:var(--text);background:#1f2630;border-left:2px solid var(--blue)}
+aside li em{color:var(--orange);font-style:normal}
+main{display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel);font-family:"Geist Mono",monospace;font-size:12px}
+.tabs div{padding:10px 16px;border-right:1px solid var(--line);color:var(--mute)}
+.tabs div.on{color:var(--text);background:var(--bg);border-bottom:1px solid var(--bg);margin-bottom:-1px}
+.pane{padding:36px 48px;max-width:980px}
+.prompt{font-family:"Geist Mono",monospace;color:var(--mute);margin:0 0 8px}
+.prompt b{color:var(--green);font-weight:500}.prompt i{color:var(--blue);font-style:normal}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:600}
+h1 .cur{display:inline-block;width:.55em;height:1em;background:var(--green);vertical-align:-.12em;margin-left:4px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lede{color:var(--mute);font-size:16px;max-width:620px;margin:0 0 22px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;margin-right:8px;background:var(--panel)}
+.btn.go{background:#238636;border-color:#2ea043;color:#fff}
+.out{margin:36px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.out .hd{padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-family:"Geist Mono",monospace;font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-family:"Geist Mono",monospace;font-size:13px}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+td.k{color:var(--blue);white-space:nowrap}td.n{color:var(--orange);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--panel)}
+.stats b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stats span{color:var(--mute);font-size:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.card img,.card video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.card .b{padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.card .lang{font-family:"Geist Mono",monospace;font-size:11px;color:var(--mute)}
+.card .lang i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.commit{font-family:"Geist Mono",monospace;font-size:12px;color:var(--mute);margin:30px 0 0}
+.commit span{color:var(--orange)}
+footer{margin-top:auto;border-top:1px solid var(--line);background:var(--blue);color:#0d1117;font-family:"Geist Mono",monospace;font-size:12px;padding:4px 14px;display:flex;gap:22px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{display:none}.pane{padding:24px 18px}.stats,.cards{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="app">
+<aside>
+  <div class="who"><img src="../assets/headshot.jpg" alt=""><div><b>Bryan Bermudez</b><span>● open to work · May 2027</span></div></div>
+  <ul>
+    <li class="dir">▾ bryan/</li>
+    <li class="file open">README.md</li>
+    <li class="dir">&nbsp;&nbsp;▾ projects/</li>
+    <li class="file">&nbsp;&nbsp;armament-rpg.gd</li>
+    <li class="file">&nbsp;&nbsp;smart-watch.ino</li>
+    <li class="file">&nbsp;&nbsp;home-network.sh</li>
+    <li class="file">&nbsp;&nbsp;camera-se3.cpp</li>
+    <li class="file">&nbsp;&nbsp;ray-tracer.cpp</li>
+    <li class="file">&nbsp;&nbsp;local-llm.py</li>
+    <li class="file">&nbsp;&nbsp;os161/</li>
+    <li class="file">skills.toml</li>
+    <li class="file">experience.log</li>
+    <li class="file"><em>resume.pdf</em></li>
+    <li class="file">contact.txt</li>
+  </ul>
+</aside>
+<main>
+  <div class="tabs"><div class="on">README.md</div><div>projects/</div><div>skills.toml</div><div>experience.log</div><div>resume.pdf</div></div>
+  <div class="pane">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat README.md</p>
+    <h1>Hardware to shader: I ship the whole stack.<span class="cur"></span></h1>
+    <p class="lede">Software engineering student at Florida Tech (B.S. May 2027). I've laid out a board and written its ESP32 firmware, written the Bash that installs a self-hosted server, and built a threaded lighting engine for my own sandbox RPG. Melbourne, FL, or remote.</p>
+    <a class="btn go" href="#">./projects --all</a><a class="btn" href="#">resume.pdf</a><a class="btn" href="#">github</a><a class="btn" href="#">linkedin</a>
+
+    <div class="stats"><div><b>4 days</b><span>battery · smart watch v2</span></div><div><b>10,000</b><span>seeded star systems</span></div><div><b>~100 / wk</b><span>LLM responses graded</span></div><div><b>EN · ES</b><span>fluent</span></div></div>
+
+    <div class="out"><div class="hd">$ ls -l projects/ --sort=impact</div>
+    <table><tr><th>name</th><th>what</th><th>stack</th><th style="text-align:right">year</th></tr>
+    <tr><td class="k">armament-rpg</td><td>Sandbox RPG, solo. Chunked block world, threaded lighting, seeded galaxy. Dev name: Aurora.</td><td>Godot · GDScript</td><td class="n">2025–</td></tr>
+    <tr><td class="k">smart-watch</td><td>ESP32 wearable, board layout + firmware. Fixed drain, dropped BLE, bad touch. 4-day battery.</td><td>C/C++ · BLE</td><td class="n">2025</td></tr>
+    <tr><td class="k">home-network</td><td>Senior design. Ubuntu installers, credential hashing for a self-hosted platform.</td><td>Bash · Linux</td><td class="n">2026</td></tr>
+    <tr><td class="k">camera-se3</td><td>Camera paths interpolated on the SE(3) Lie group; every frame a valid rigid transform.</td><td>C++ · OpenGL</td><td class="n">2026</td></tr>
+    <tr><td class="k">local-llm</td><td>Offline CLI assistant on Llama 3.2 via Ollama with tool calling.</td><td>Python</td><td class="n">2026</td></tr>
+    <tr><td class="k">os161</td><td>Semaphores, process API and syscalls in a teaching kernel.</td><td>C</td><td class="n">2025</td></tr>
+    </table></div>
+
+    <div class="cards">
+      <div class="card"><img src="../assets/projects/armament-title.webp" alt=""><div class="b"><h3>armament-rpg</h3><p>Terraria-style sandbox in five lanes of depth under a perspective camera.</p><span class="lang"><i style="background:#478cbf"></i>GDScript</span></div></div>
+      <div class="card"><video src="../assets/projects/camera-trajectory.mp4" poster="../assets/projects/camera-trajectory-poster.png" muted loop playsinline></video><div class="b"><h3>camera-se3</h3><p>Lie-group interpolation for smooth, valid camera motion.</p><span class="lang"><i style="background:#f34b7d"></i>C++</span></div></div>
+    </div>
+
+    <p class="commit"><span>a3f9c1e</span> feat(watch): rewrite power management, 4-day battery · <span>7b2d0ff</span> feat(armament): threaded lighting engine · <span>c91e44a</span> feat(hns): bash installers + bcrypt auth</p>
+  </div>
+  <footer><span>⎇ main</span><span>✓ no issues</span><span>bryanbermudezpeppery@gmail.com</span><span>Melbourne, FL</span></footer>
+</main>
+</div></body></html>
