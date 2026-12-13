@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bryan Bermudez — Software Engineer</title>
 <meta name="description" content="Bryan Bermudez: Software Engineering student at Florida Tech (May 2027). Embedded firmware, Linux systems, computer graphics and games.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Bryan Bermudez — Software Engineer">
 <meta property="og:description" content="Software Engineering student at Florida Tech (May 2027). Embedded firmware, Linux systems, computer graphics and games.">
 <meta property="og:type" content="website">
@@ -15,120 +15,119 @@
 <link rel="canonical" href="https://bryan1bermudez.github.io/Bryan-Resume-Website/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231b2a41'/><text x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'>B</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230d1117'/><text x='32' y='44' font-size='30' font-family='monospace' font-weight='700' text-anchor='middle' fill='%233fb950'>&gt;_</text></svg>">
 </head>
 <body>
 
-<header class="top">
-  <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="#top">Bryan Bermudez</a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul id="nav-links" class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a class="btn btn-small" href="Bryan_Bermudez_Resume.pdf" download>Resume PDF</a></li>
-      <li><button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></li>
+<div class="app">
+
+<aside class="side" id="side">
+  <div class="who">
+    <img src="assets/headshot.jpg" width="44" height="44" alt="Bryan Bermudez">
+    <div><b>Bryan Bermudez</b><span><i class="led"></i>open to work · May 2027</span></div>
+  </div>
+  <nav aria-label="Files">
+    <ul class="tree" id="tree">
+      <li class="dir">▾ bryan/</li>
+      <li class="file"><a href="#readme">README.md</a></li>
+      <li class="dir sub">▾ projects/</li>
+      <!-- project files are filled in by js/main.js from data/projects.js -->
+      <li class="file"><a href="#skills">skills.toml</a></li>
+      <li class="file"><a href="#experience">experience.log</a></li>
+      <li class="file"><a href="#education">education.txt</a></li>
+      <li class="file pdf"><a href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a></li>
+      <li class="file"><a href="#contact">contact.txt</a></li>
     </ul>
   </nav>
-</header>
+</aside>
 
-<main id="top">
+<main class="pane" id="top">
+  <div class="tabs" role="navigation" aria-label="Sections">
+    <button class="side-toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Files">☰</button>
+    <a href="#readme" class="tab is-current">README.md</a>
+    <a href="#projects" class="tab">projects/</a>
+    <a href="#skills" class="tab">skills.toml</a>
+    <a href="#experience" class="tab">experience.log</a>
+    <a href="#education" class="tab">education.txt</a>
+    <a href="#contact" class="tab">contact.txt</a>
+    <a href="Bryan_Bermudez_Resume.pdf" class="tab pdf" download>resume.pdf ↓</a>
+  </div>
 
-  <section class="hero wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Software Engineering · Florida Tech · B.S. May 2027</p>
-        <h1>I build things end to end, from the hardware up to the software that runs on it.</h1>
-        <p class="lede">
-          Custom ESP32 firmware for a Bluetooth smart watch, Linux automation for a self-hosted home server,
-          an original 2D sandbox game, and a semester of computer-graphics simulations.
-          Looking for a new-grad software engineering role starting May 2027.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See the projects</a>
-          <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>Download resume</a>
-          <a class="btn btn-ghost" href="https://github.com/Bryan1Bermudez" rel="noopener">GitHub ↗</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">LinkedIn ↗</a>
-        </div>
-      </div>
-      <div class="hero-side">
-        <img class="avatar" src="assets/headshot.jpg" width="600" height="600" alt="Bryan Bermudez">
-        <div class="now">
-          <h2>Now</h2>
-          <ul>
-            <li><span class="dot"></span><span>Senior design: Home Network Solutions, Bash installers &amp; auth</span></li>
-            <li><span class="dot"></span><span>Building <a href="https://aurora-projects.github.io/armament-site/" rel="noopener">Armament RPG</a>, a sandbox RPG in Godot</span></li>
-            <li><span class="dot"></span><span>Graduating May 2027 · open to new-grad SWE roles</span></li>
-          </ul>
-        </div>
-      </div>
+  <section id="readme" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat README.md</p>
+    <h1>Bryan Bermudez</h1>
+    <p class="role">Software engineer · B.S. Software Engineering, Florida Tech, May 2027 · Melbourne / Miami, FL</p>
+    <p class="lede">
+      I work across the stack: ESP32 firmware for a Bluetooth smart watch I designed, Bash installers and
+      authentication for a self-hosted home server, a semester of computer-graphics simulations, and
+      Armament, a 2D sandbox RPG I'm building solo in Godot. Looking for a new-grad software engineering
+      role starting May 2027, in Florida or remote.
+    </p>
+    <div class="actions">
+      <a class="btn go" href="#projects">./projects --all</a>
+      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a>
+      <a class="btn" href="https://github.com/Bryan1Bermudez" rel="noopener">github</a>
+      <a class="btn" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">linkedin</a>
     </div>
-    <ul class="facts" aria-label="Highlights">
-      <li><strong>4 days</strong><span>battery on the smart watch, prototype 2</span></li>
-      <li><strong>~100 / wk</strong><span>LLM responses graded at Handshake AI</span></li>
-      <li><strong>5</strong><span>graphics simulations, one semester</span></li>
-      <li><strong>EN · ES</strong><span>fluent in English and Spanish</span></li>
+    <ul class="stats" aria-label="Highlights">
+      <li><b>4 days</b><span>battery · smart watch prototype 2</span></li>
+      <li><b>~10,000</b><span>seeded star systems in Armament</span></li>
+      <li><b>~100 / wk</b><span>LLM responses graded at Handshake AI</span></li>
+      <li><b>EN · ES</b><span>fluent in English and Spanish</span></li>
     </ul>
+    <div class="now">
+      <p class="label"># now</p>
+      <ul>
+        <li>Senior design: Home Network Solutions, Bash installers &amp; auth</li>
+        <li>Building <a href="https://aurora-projects.github.io/armament-site/" rel="noopener">Armament RPG</a> in Godot (released under my developer name, Aurora)</li>
+        <li>Graduating May 2027 · open to new-grad SWE, embedded, graphics and game roles</li>
+      </ul>
+    </div>
   </section>
 
-  <section id="projects" class="wrap section">
-    <div class="section-head">
-      <h2>Projects</h2>
-      <p>Selected work. Source is linked on every card; click any picture to enlarge it.</p>
+  <section id="projects" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ ls -l projects/ --sort=impact</p>
+    <div class="out">
+      <table class="ls" data-table>
+        <thead><tr><th>name</th><th>what</th><th>stack</th><th class="r">year</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </div>
+
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ ./projects <span class="flag" data-flag>--all</span></p>
     <div class="filters" role="group" aria-label="Filter projects" data-filters>
-      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="filter" data-filter="embedded" aria-pressed="false">Embedded</button>
-      <button type="button" class="filter" data-filter="graphics" aria-pressed="false">Graphics &amp; simulation</button>
-      <button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems &amp; Linux</button>
-      <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI</button>
-      <button type="button" class="filter" data-filter="games" aria-pressed="false">Games</button>
-      <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
-      <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
-      <button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button>
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">--all</button>
+      <button type="button" class="filter" data-filter="embedded" aria-pressed="false">--embedded</button>
+      <button type="button" class="filter" data-filter="graphics" aria-pressed="false">--graphics</button>
+      <button type="button" class="filter" data-filter="systems" aria-pressed="false">--systems</button>
+      <button type="button" class="filter" data-filter="games" aria-pressed="false">--games</button>
+      <button type="button" class="filter" data-filter="ai" aria-pressed="false">--ai</button>
+      <button type="button" class="filter" data-filter="web" aria-pressed="false">--web</button>
+      <button type="button" class="filter" data-filter="mobile" aria-pressed="false">--mobile</button>
+      <button type="button" class="filter" data-filter="data" aria-pressed="false">--data</button>
     </div>
+    <p class="hint">Click any picture to enlarge it. Source is linked on every card.</p>
     <div class="projects" data-projects></div>
-    <p class="empty muted" data-empty hidden>Nothing in this category yet.</p>
+    <p class="hint" data-empty hidden>Nothing in this category yet.</p>
   </section>
 
-  <section id="skills" class="wrap section">
-    <div class="section-head">
-      <h2>Skills</h2>
-    </div>
-    <div class="skills">
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <ul class="chips"><li>Java</li><li>Python</li><li>C/C++</li><li>SQL</li><li>Bash</li><li>Assembly (basic)</li></ul>
-      </div>
-      <div class="skill-group">
-        <h3>Embedded &amp; hardware</h3>
-        <ul class="chips"><li>ESP32</li><li>Arduino</li><li>Microcontroller firmware</li><li>Bluetooth</li><li>Touchscreen peripherals</li><li>Power / battery optimization</li><li>Rapid prototyping</li></ul>
-      </div>
-      <div class="skill-group">
-        <h3>Systems &amp; tools</h3>
-        <ul class="chips"><li>Linux (Ubuntu)</li><li>Shell scripting</li><li>Git &amp; GitHub</li><li>Docker</li><li>Godot</li><li>Jira / Scrum</li><li>SolidWorks CAD</li></ul>
-      </div>
-      <div class="skill-group">
-        <h3>Software practice</h3>
-        <ul class="chips"><li>Object-oriented design</li><li>Data structures</li><li>Relational databases</li><li>LLM output evaluation &amp; QA</li><li>Debugging on real hardware</li></ul>
-      </div>
+  <section id="skills" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat skills.toml</p>
+    <div class="out toml">
+      <div class="skill-group"><h3>[languages]</h3><ul class="chips"><li>Java</li><li>Python</li><li>C/C++</li><li>GDScript</li><li>SQL</li><li>Bash</li><li>JavaScript</li><li>Assembly (basic)</li></ul></div>
+      <div class="skill-group"><h3>[embedded]</h3><ul class="chips"><li>ESP32</li><li>Arduino</li><li>Microcontroller firmware</li><li>Bluetooth</li><li>Touchscreen peripherals</li><li>Power / battery optimization</li><li>Rapid prototyping</li></ul></div>
+      <div class="skill-group"><h3>[systems_and_tools]</h3><ul class="chips"><li>Linux (Ubuntu)</li><li>Shell scripting</li><li>Git &amp; GitHub</li><li>Docker</li><li>Godot</li><li>Ollama</li><li>Jira / Scrum</li><li>SolidWorks CAD</li></ul></div>
+      <div class="skill-group"><h3>[practice]</h3><ul class="chips"><li>Object-oriented design</li><li>Data structures</li><li>Relational databases</li><li>LLM output evaluation &amp; QA</li><li>Debugging on real hardware</li></ul></div>
     </div>
   </section>
 
-  <section id="experience" class="wrap section">
-    <div class="section-head">
-      <h2>Experience</h2>
-    </div>
-    <ol class="timeline">
+  <section id="experience" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ tail experience.log</p>
+    <ol class="log">
       <li>
-        <div class="when">Aug 2025 – Sep 2026</div>
+        <div class="when">2025-08 → 2026-09</div>
         <div class="what">
           <h3>AI Model Trainer <span class="org">· Handshake AI (contract, remote)</span></h3>
           <ul>
@@ -139,7 +138,7 @@
         </div>
       </li>
       <li>
-        <div class="when">Jul 2025 – Aug 2025</div>
+        <div class="when">2025-07 → 2025-08</div>
         <div class="what">
           <h3>Inventory Data &amp; Pricing Associate <span class="org">· ProPlay Games, Miami, FL</span></h3>
           <ul>
@@ -151,17 +150,15 @@
     </ol>
   </section>
 
-  <section id="education" class="wrap section">
-    <div class="section-head">
-      <h2>Education &amp; certifications</h2>
-    </div>
-    <div class="edu">
-      <div class="card">
+  <section id="education" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat education.txt</p>
+    <div class="out edu">
+      <div>
         <h3>Florida Institute of Technology</h3>
         <p class="muted">Melbourne, FL · B.S. Software Engineering · GPA 3.14 · expected May 2027</p>
-        <p><strong>Relevant coursework:</strong> Operating Systems, Computer Graphics, Software Engineering, Software Testing, Intro to Project Management, Differential Equations &amp; Linear Algebra.</p>
+        <p><strong>Coursework:</strong> Operating Systems, Computer Graphics, Software Engineering, Software Testing, Intro to Project Management, Differential Equations &amp; Linear Algebra.</p>
       </div>
-      <div class="card">
+      <div>
         <h3>Certifications</h3>
         <ul>
           <li>Model Validation 2 – Expert, Handshake AI (Credly)</li>
@@ -172,32 +169,38 @@
     </div>
   </section>
 
-  <section id="contact" class="wrap section">
-    <div class="section-head">
-      <h2>Contact</h2>
-      <p>Melbourne, FL / Miami, FL</p>
-    </div>
-    <div class="contact-links">
-      <a class="btn btn-primary" href="mailto:bryanbermudezpeppery@gmail.com">bryanbermudezpeppery@gmail.com</a>
-      <button class="btn" type="button" data-copy="bryanbermudezpeppery@gmail.com">Copy email</button>
+  <section id="contact" class="doc">
+    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat contact.txt</p>
+    <div class="contact">
+      <a class="btn go" href="mailto:bryanbermudezpeppery@gmail.com">bryanbermudezpeppery@gmail.com</a>
+      <button class="btn" type="button" data-copy="bryanbermudezpeppery@gmail.com">copy email</button>
       <a class="btn" href="https://github.com/Bryan1Bermudez" rel="noopener">github.com/Bryan1Bermudez</a>
-      <a class="btn" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">LinkedIn</a>
-      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">linkedin</a>
+      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a>
     </div>
+    <p class="muted">Melbourne, FL / Miami, FL · remote works too.</p>
+    <p class="prompt end"><b>bryan@fit</b>:<i>~</i>$ <span class="cursor"></span></p>
   </section>
 
+  <footer class="foot">© <span data-year></span> Bryan Bermudez · <a href="#top">back to top ↑</a></footer>
 </main>
 
-<footer class="wrap foot">
-  <p>© <span data-year></span> Bryan Bermudez · <a href="#top">Back to top ↑</a></p>
-</footer>
+</div>
+
+<div class="statusbar">
+  <span>⎇ main</span>
+  <span>✓ no issues</span>
+  <span class="grow">bryanbermudezpeppery@gmail.com</span>
+  <span>Melbourne, FL</span>
+  <button class="theme-toggle" type="button" aria-label="Toggle light mode" title="Toggle light mode">◐</button>
+</div>
 
 <div class="lightbox" hidden>
   <button class="lightbox-close" type="button" aria-label="Close">×</button>
   <div class="lightbox-body"></div>
 </div>
 
-<script src="data/projects.js?v=7"></script>
-<script src="js/main.js?v=5"></script>
+<script src="data/projects.js?v=8"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

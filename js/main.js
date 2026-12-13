@@ -2,47 +2,56 @@
   "use strict";
 
   var PREVIEW = /[?&]preview(=|&|$)/.test(location.search);
-
-  // ---------- theme
   var root = document.documentElement;
+
+  // ---------- theme (dark by default, light on request)
   try {
     var saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    if (saved === "light") root.setAttribute("data-theme", "light");
   } catch (e) {}
   var toggle = document.querySelector(".theme-toggle");
   if (toggle) toggle.addEventListener("click", function () {
-    var dark = root.getAttribute("data-theme") === "dark" ||
-      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-    var next = dark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (next === "light") root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  // ---------- mobile nav
-  var navToggle = document.querySelector(".nav-toggle");
-  var navLinks = document.getElementById("nav-links");
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", function () {
-      var open = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(open));
+  // ---------- sidebar drawer (phones)
+  var side = document.getElementById("side");
+  var sideToggle = document.querySelector(".side-toggle");
+  if (side && sideToggle) {
+    sideToggle.addEventListener("click", function () {
+      var open = side.classList.toggle("open");
+      sideToggle.setAttribute("aria-expanded", String(open));
     });
-    navLinks.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); }
+    side.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") { side.classList.remove("open"); sideToggle.setAttribute("aria-expanded", "false"); }
     });
   }
 
-  // ---------- year
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = new Date().getFullYear();
 
-  // ---------- projects
+  // ---------- helpers
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
+  function firstSentence(s) {
+    if (!s) return "";
+    var m = s.match(/^.*?[.!?](\s|$)/);
+    return (m ? m[0] : s).trim();
+  }
+  function yearOf(period) {
+    var m = (period || "").match(/20\d\d/g);
+    if (!m) return "";
+    return m.length > 1 && m[0] !== m[m.length - 1] ? m[0] + "–" + m[m.length - 1].slice(2) : m[0];
+  }
+  var EXT = { games: ".gd", embedded: ".ino", systems: ".sh", graphics: ".cpp", ai: ".py", web: ".html", mobile: ".tsx", data: ".ipynb" };
 
+  // ---------- media + cards
   function mediaNode(m) {
     var wrap = el("div", "project-media" + (m.contain ? " contain" : ""));
     wrap.style.setProperty("--media-bg", 'url("' + new URL(m.poster || m.src, document.baseURI).href + '")');
@@ -70,7 +79,6 @@
     card.id = "project-" + p.id;
     card.dataset.category = p.category || "";
     if (p.media) card.appendChild(mediaNode(p.media));
-
     var body = el("div", "project-body");
     body.appendChild(el("h3", null, p.title));
     if (p.period) body.appendChild(el("div", "period", p.period));
@@ -88,7 +96,7 @@
     if (p.links && p.links.length) {
       var links = el("div", "links");
       p.links.forEach(function (l) {
-        var a = el("a", null, l.label); a.href = l.href; a.rel = "noopener";
+        var a = el("a", null, l.label + " ↗"); a.href = l.href; a.rel = "noopener";
         links.appendChild(a);
       });
       body.appendChild(links);
@@ -97,31 +105,55 @@
     return card;
   }
 
+  var shown = (window.PROJECTS || []).filter(function (p) { return !p.hidden || PREVIEW; });
+
+  // ---------- cards
   var grid = document.querySelector("[data-projects]");
-  if (grid && window.PROJECTS) {
-    window.PROJECTS.forEach(function (p) {
-      if (p.hidden && !PREVIEW) return;
-      grid.appendChild(projectCard(p));
+  if (grid) shown.forEach(function (p) { grid.appendChild(projectCard(p)); });
+
+  // ---------- ls table
+  var tbody = document.querySelector("[data-table] tbody");
+  if (tbody) shown.forEach(function (p) {
+    var tr = el("tr");
+    var k = el("td", "k"); var a = el("a", null, p.id); a.href = "#project-" + p.id; k.appendChild(a); tr.appendChild(k);
+    tr.appendChild(el("td", "w", firstSentence(p.summary)));
+    tr.appendChild(el("td", "s", (p.tags || []).slice(0, 2).join(" · ")));
+    tr.appendChild(el("td", "n", yearOf(p.period)));
+    tbody.appendChild(tr);
+  });
+
+  // ---------- file tree entries
+  var tree = document.getElementById("tree");
+  var sub = tree && tree.querySelector(".sub");
+  if (sub) {
+    var after = sub;
+    shown.forEach(function (p) {
+      var li = el("li", "file proj");
+      var a = el("a", null, p.id + (EXT[p.category] || ".md")); a.href = "#project-" + p.id;
+      li.appendChild(a);
+      after.insertAdjacentElement("afterend", li); after = li;
     });
   }
 
-  // ---------- filters: hide cards whose category doesn't match; first visible card is the spotlight
+  // ---------- filters
   var filterBar = document.querySelector("[data-filters]");
   var emptyNote = document.querySelector("[data-empty]");
+  var flag = document.querySelector("[data-flag]");
   function applyFilter(cat) {
-    var cards = grid ? Array.prototype.slice.call(grid.children) : [];
-    var shown = 0;
-    cards.forEach(function (c) {
+    var count = 0;
+    Array.prototype.forEach.call(grid ? grid.children : [], function (c) {
       var hide = cat !== "all" && c.dataset.category !== cat;
       c.classList.toggle("is-hidden", hide);
-      c.classList.remove("spotlight");
-      if (!hide) shown++;
+      if (!hide) count++;
     });
-    var first = cards.filter(function (c) { return !c.classList.contains("is-hidden") && c.querySelector(".project-media"); })[0];
-    if (first) first.classList.add("spotlight");
-    if (emptyNote) emptyNote.hidden = shown > 0;
+    if (emptyNote) emptyNote.hidden = count > 0;
+    if (flag) flag.textContent = "--" + cat;
   }
-  if (filterBar) {
+  if (filterBar && grid) {
+    filterBar.querySelectorAll("[data-filter]").forEach(function (b) {
+      var cat = b.dataset.filter;
+      if (cat !== "all" && !grid.querySelector('[data-category="' + cat + '"]')) b.hidden = true;
+    });
     filterBar.addEventListener("click", function (e) {
       var b = e.target.closest("[data-filter]");
       if (!b) return;
@@ -133,35 +165,33 @@
       applyFilter(b.dataset.filter);
     });
   }
-  // hide filter buttons that would show nothing
-  if (filterBar && grid) {
-    filterBar.querySelectorAll("[data-filter]").forEach(function (b) {
-      var cat = b.dataset.filter;
-      if (cat !== "all" && !grid.querySelector('[data-category="' + cat + '"]')) b.hidden = true;
-    });
-  }
   applyFilter("all");
 
-  // ---------- scroll-spy: underline the nav link of the section in view
-  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  var sections = navAnchors.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  // ---------- scroll-spy: highlight the tab and the tree file of the section in view
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[href^="#"]'));
+  var treeLinks = Array.prototype.slice.call(document.querySelectorAll('.tree a[href^="#"]'));
+  var sections = tabs.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  function setCurrent(id) {
+    tabs.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + id); });
+    treeLinks.forEach(function (a) {
+      var li = a.parentNode;
+      var match = a.getAttribute("href") === "#" + id || (id === "projects" && a.getAttribute("href").indexOf("#project-") === 0 && false);
+      li.classList.toggle("is-current", match);
+    });
+  }
   if ("IntersectionObserver" in window && sections.length) {
     var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.id); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+    // project cards light up their own file in the tree
+    var cardSpy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        navAnchors.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id); });
+        treeLinks.forEach(function (a) { a.parentNode.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id); });
       });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    sections.forEach(function (s) { spy.observe(s); });
-  }
-
-  // ---------- reveal on scroll
-  var revealables = document.querySelectorAll(".section, .project, .facts li");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    revealables.forEach(function (n) { n.classList.add("reveal"); ro.observe(n); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    if (grid) Array.prototype.forEach.call(grid.children, function (c) { cardSpy.observe(c); });
   }
 
   // ---------- copy email
@@ -170,7 +200,7 @@
     b.addEventListener("click", function () {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(b.dataset.copy).then(function () {
-        b.textContent = "Copied ✓";
+        b.textContent = "copied ✓";
         setTimeout(function () { b.textContent = label; }, 1600);
       });
     });
