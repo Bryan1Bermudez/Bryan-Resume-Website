@@ -9,13 +9,16 @@
   --sans: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
+/* Light theme: warm paper, low contrast, no pure white anywhere. */
 [data-theme="light"] {
-  --bg: #ffffff; --panel: #f6f8fa; --panel2: #eef1f4; --line: #d0d7de;
-  --text: #1f2328; --mute: #59636e;
-  --green: #1a7f37; --blue: #0969da; --orange: #bc4c00; --pink: #bf3989;
-  --go-bg: #1f883d; --go-line: #1a7f37;
-  --status: #0969da; --status-text: #ffffff;
+  --bg: #ece6da; --panel: #e4ddcf; --panel2: #dcd4c4; --line: #cfc5b2;
+  --text: #3b3833; --mute: #7a7367;
+  --green: #4a7c4e; --blue: #3b6ea5; --orange: #b0612a; --pink: #a4527a;
+  --go-bg: #5f8a5c; --go-line: #52784f;
+  --status: #cbbfa5; --status-text: #3b3833;
 }
+[data-theme="light"] .project-media::before { filter: blur(22px) brightness(.8) saturate(.9); }
+[data-theme="light"] .lightbox { background: rgba(40, 36, 30, .9); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 56px; }
@@ -49,7 +52,14 @@ img, video { max-width: 100%; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { padding: 11px 16px; border-right: 1px solid var(--line); color: var(--mute); text-decoration: none; white-space: nowrap; }
 .tab.is-current { color: var(--text); background: var(--bg); box-shadow: inset 0 2px 0 var(--orange); }
-.tab.pdf { margin-left: auto; color: var(--orange); border-left: 1px solid var(--line); border-right: 0; }
+.tab.pdf { color: var(--orange); border-right: 0; }
+.tools { margin-left: auto; display: flex; align-items: stretch; position: sticky; right: 0; background: var(--panel); border-left: 1px solid var(--line); }
+.tab.pdf { margin-left: 0; }
+.tool { background: none; border: 0; border-left: 1px solid var(--line); color: var(--mute); font: 500 12px var(--mono); padding: 0 14px; height: 100%; cursor: pointer; white-space: nowrap; }
+.tool:hover { color: var(--text); }
+.tool .ico { font-size: 14px; }
+.lang-toggle b { font-weight: 500; color: var(--mute); }
+.lang-toggle b.on { color: var(--orange); font-weight: 600; }
 .side-toggle { display: none; background: none; border: 0; border-right: 1px solid var(--line); color: var(--text); font-size: 16px; padding: 0 14px; cursor: pointer; }
 
 /* ---------- sections */
@@ -138,7 +148,7 @@ h1 { font-size: clamp(32px, 4.2vw, 46px); line-height: 1.1; letter-spacing: -.02
 /* ---------- status bar */
 .statusbar { position: fixed; left: 0; right: 0; bottom: 0; height: 28px; background: var(--status); color: var(--status-text); font: 12px/28px var(--mono); padding: 0 14px; display: flex; gap: 22px; z-index: 10; overflow: hidden; white-space: nowrap; }
 .statusbar .grow { flex: 1; }
-.theme-toggle { background: none; border: 0; color: inherit; font-size: 15px; cursor: pointer; padding: 0 2px; }
+
 
 /* ---------- lightbox */
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; }

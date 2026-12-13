@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230d1117'/><text x='32' y='44' font-size='30' font-family='monospace' font-weight='700' text-anchor='middle' fill='%233fb950'>&gt;_</text></svg>">
 </head>
 <body>
@@ -26,19 +26,19 @@
 <aside class="side" id="side">
   <div class="who">
     <img src="assets/headshot.jpg" width="44" height="44" alt="Bryan Bermudez">
-    <div><b>Bryan Bermudez</b><span><i class="led"></i>open to work · May 2027</span></div>
+    <div><b>Bryan Bermudez</b><span><i class="led"></i><span data-i18n="status.open">open to work · May 2027</span></span></div>
   </div>
   <nav aria-label="Files">
     <ul class="tree" id="tree">
       <li class="dir">▾ bryan/</li>
-      <li class="file"><a href="#readme">README.md</a></li>
-      <li class="dir sub">▾ projects/</li>
+      <li class="file"><a href="#readme" data-i18n="tree.readme">README.md</a></li>
+      <li class="dir sub" data-i18n="tree.projects">▾ projects/</li>
       <!-- project files are filled in by js/main.js from data/projects.js -->
-      <li class="file"><a href="#skills">skills.toml</a></li>
-      <li class="file"><a href="#experience">experience.log</a></li>
-      <li class="file"><a href="#education">education.txt</a></li>
-      <li class="file pdf"><a href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a></li>
-      <li class="file"><a href="#contact">contact.txt</a></li>
+      <li class="file"><a href="#skills" data-i18n="tree.skills">skills.toml</a></li>
+      <li class="file"><a href="#experience" data-i18n="tree.experience">experience.log</a></li>
+      <li class="file"><a href="#education" data-i18n="tree.education">education.txt</a></li>
+      <li class="file pdf"><a href="Bryan_Bermudez_Resume.pdf" download data-i18n="tree.resume">resume.pdf</a></li>
+      <li class="file"><a href="#contact" data-i18n="tree.contact">contact.txt</a></li>
     </ul>
   </nav>
 </aside>
@@ -46,91 +46,92 @@
 <main class="pane" id="top">
   <div class="tabs" role="navigation" aria-label="Sections">
     <button class="side-toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Files">☰</button>
-    <a href="#readme" class="tab is-current">README.md</a>
-    <a href="#projects" class="tab">projects/</a>
-    <a href="#skills" class="tab">skills.toml</a>
-    <a href="#experience" class="tab">experience.log</a>
-    <a href="#education" class="tab">education.txt</a>
-    <a href="#contact" class="tab">contact.txt</a>
-    <a href="Bryan_Bermudez_Resume.pdf" class="tab pdf" download>resume.pdf ↓</a>
+    <a href="#readme" class="tab is-current" data-i18n="tab.readme">README.md</a>
+    <a href="#projects" class="tab" data-i18n="tab.projects">projects/</a>
+    <a href="#skills" class="tab" data-i18n="tab.skills">skills.toml</a>
+    <a href="#experience" class="tab" data-i18n="tab.experience">experience.log</a>
+    <a href="#education" class="tab" data-i18n="tab.education">education.txt</a>
+    <a href="#contact" class="tab" data-i18n="tab.contact">contact.txt</a>
+    <a href="Bryan_Bermudez_Resume.pdf" class="tab pdf" download data-i18n="tab.resume">resume.pdf ↓</a>
+    <div class="tools"><button class="tool theme-toggle" type="button"><span class="ico">◐</span> <span data-i18n="tools.theme">theme</span></button><button class="tool lang-toggle" type="button" aria-label="Español"><b data-lang="en">EN</b> / <b data-lang="es">ES</b></button></div>
   </div>
 
   <section id="readme" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat README.md</p>
+    <p class="prompt" data-i18n="readme.prompt"><b>bryan@fit</b>:<i>~</i>$ cat README.md</p>
     <h1>Bryan Bermudez</h1>
-    <p class="role">Software engineer · B.S. Software Engineering, Florida Tech, May 2027 · Melbourne / Miami, FL</p>
-    <p class="lede">
+    <p class="role" data-i18n="readme.role">Software engineer · B.S. Software Engineering, Florida Tech, May 2027 · Melbourne / Miami, FL</p>
+    <p class="lede" data-i18n="readme.lede">
       I work across the stack: ESP32 firmware for a Bluetooth smart watch I designed, Bash installers and
       authentication for a self-hosted home server, a semester of computer-graphics simulations, and
       Armament, a 2D sandbox RPG I'm building solo in Godot. Looking for a new-grad software engineering
       role starting May 2027, in Florida or remote.
     </p>
     <div class="actions">
-      <a class="btn go" href="#projects">./projects --all</a>
-      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a>
+      <a class="btn go" href="#projects" data-i18n="readme.btn.projects">./projects --all</a>
+      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download data-i18n="readme.btn.resume">resume.pdf</a>
       <a class="btn" href="https://github.com/Bryan1Bermudez" rel="noopener">github</a>
       <a class="btn" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">linkedin</a>
     </div>
     <ul class="stats" aria-label="Highlights">
-      <li><b>4 days</b><span>battery · smart watch prototype 2</span></li>
-      <li><b>~10,000</b><span>seeded star systems in Armament</span></li>
-      <li><b>~100 / wk</b><span>LLM responses graded at Handshake AI</span></li>
-      <li><b>EN · ES</b><span>fluent in English and Spanish</span></li>
+      <li data-i18n="stat.1"><b>4 days</b><span>battery · smart watch prototype 2</span></li>
+      <li data-i18n="stat.2"><b>~10,000</b><span>seeded star systems in Armament</span></li>
+      <li data-i18n="stat.3"><b>~100 / wk</b><span>LLM responses graded at Handshake AI</span></li>
+      <li data-i18n="stat.4"><b>EN · ES</b><span>fluent in English and Spanish</span></li>
     </ul>
     <div class="now">
-      <p class="label"># now</p>
+      <p class="label" data-i18n="now.label"># now</p>
       <ul>
-        <li>Senior design: Home Network Solutions, Bash installers &amp; auth</li>
-        <li>Building <a href="https://aurora-projects.github.io/armament-site/" rel="noopener">Armament RPG</a> in Godot (released under my developer name, Aurora)</li>
-        <li>Graduating May 2027 · open to new-grad SWE, embedded, graphics and game roles</li>
+        <li data-i18n="now.1">Senior design: Home Network Solutions, Bash installers &amp; auth</li>
+        <li data-i18n="now.2">Building <a href="https://aurora-projects.github.io/armament-site/" rel="noopener">Armament RPG</a> in Godot (released under my developer name, Aurora)</li>
+        <li data-i18n="now.3">Graduating May 2027 · open to new-grad SWE, embedded, graphics and game roles</li>
       </ul>
     </div>
   </section>
 
   <section id="projects" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ ls -l projects/ --sort=impact</p>
+    <p class="prompt" data-i18n="projects.prompt"><b>bryan@fit</b>:<i>~</i>$ ls -l projects/ --sort=impact</p>
     <div class="out">
       <table class="ls" data-table>
-        <thead><tr><th>name</th><th>what</th><th>stack</th><th class="r">year</th></tr></thead>
+        <thead><tr><th data-i18n="projects.th.name">name</th><th data-i18n="projects.th.what">what</th><th data-i18n="projects.th.stack">stack</th><th class="r" data-i18n="projects.th.year">year</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
 
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ ./projects <span class="flag" data-flag>--all</span></p>
+    <p class="prompt" data-i18n="projects.run"><b>bryan@fit</b>:<i>~</i>$ ./projects <span class="flag" data-flag>--all</span></p>
     <div class="filters" role="group" aria-label="Filter projects" data-filters>
-      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">--all</button>
-      <button type="button" class="filter" data-filter="embedded" aria-pressed="false">--embedded</button>
-      <button type="button" class="filter" data-filter="graphics" aria-pressed="false">--graphics</button>
-      <button type="button" class="filter" data-filter="systems" aria-pressed="false">--systems</button>
-      <button type="button" class="filter" data-filter="games" aria-pressed="false">--games</button>
-      <button type="button" class="filter" data-filter="ai" aria-pressed="false">--ai</button>
-      <button type="button" class="filter" data-filter="web" aria-pressed="false">--web</button>
-      <button type="button" class="filter" data-filter="mobile" aria-pressed="false">--mobile</button>
-      <button type="button" class="filter" data-filter="data" aria-pressed="false">--data</button>
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">--all</button>
+      <button type="button" class="filter" data-filter="embedded" aria-pressed="false" data-i18n="filter.embedded">--embedded</button>
+      <button type="button" class="filter" data-filter="graphics" aria-pressed="false" data-i18n="filter.graphics">--graphics</button>
+      <button type="button" class="filter" data-filter="systems" aria-pressed="false" data-i18n="filter.systems">--systems</button>
+      <button type="button" class="filter" data-filter="games" aria-pressed="false" data-i18n="filter.games">--games</button>
+      <button type="button" class="filter" data-filter="ai" aria-pressed="false" data-i18n="filter.ai">--ai</button>
+      <button type="button" class="filter" data-filter="web" aria-pressed="false" data-i18n="filter.web">--web</button>
+      <button type="button" class="filter" data-filter="mobile" aria-pressed="false" data-i18n="filter.mobile">--mobile</button>
+      <button type="button" class="filter" data-filter="data" aria-pressed="false" data-i18n="filter.data">--data</button>
     </div>
-    <p class="hint">Click any picture to enlarge it. Source is linked on every card.</p>
+    <p class="hint" data-i18n="projects.hint">Click any picture to enlarge it. Source is linked on every card.</p>
     <div class="projects" data-projects></div>
-    <p class="hint" data-empty hidden>Nothing in this category yet.</p>
+    <p class="hint" data-empty hidden data-i18n="projects.empty">Nothing in this category yet.</p>
   </section>
 
   <section id="skills" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat skills.toml</p>
+    <p class="prompt" data-i18n="skills.prompt"><b>bryan@fit</b>:<i>~</i>$ cat skills.toml</p>
     <div class="out toml">
-      <div class="skill-group"><h3>[languages]</h3><ul class="chips"><li>Java</li><li>Python</li><li>C/C++</li><li>GDScript</li><li>SQL</li><li>Bash</li><li>JavaScript</li><li>Assembly (basic)</li></ul></div>
-      <div class="skill-group"><h3>[embedded]</h3><ul class="chips"><li>ESP32</li><li>Arduino</li><li>Microcontroller firmware</li><li>Bluetooth</li><li>Touchscreen peripherals</li><li>Power / battery optimization</li><li>Rapid prototyping</li></ul></div>
-      <div class="skill-group"><h3>[systems_and_tools]</h3><ul class="chips"><li>Linux (Ubuntu)</li><li>Shell scripting</li><li>Git &amp; GitHub</li><li>Docker</li><li>Godot</li><li>Ollama</li><li>Jira / Scrum</li><li>SolidWorks CAD</li></ul></div>
-      <div class="skill-group"><h3>[practice]</h3><ul class="chips"><li>Object-oriented design</li><li>Data structures</li><li>Relational databases</li><li>LLM output evaluation &amp; QA</li><li>Debugging on real hardware</li></ul></div>
+      <div class="skill-group"><h3 data-i18n="skills.1">[languages]</h3><ul class="chips" data-i18n="skills.1.list"><li>Java</li><li>Python</li><li>C/C++</li><li>GDScript</li><li>SQL</li><li>Bash</li><li>JavaScript</li><li>Assembly (basic)</li></ul></div>
+      <div class="skill-group"><h3 data-i18n="skills.2">[embedded]</h3><ul class="chips" data-i18n="skills.2.list"><li>ESP32</li><li>Arduino</li><li>Microcontroller firmware</li><li>Bluetooth</li><li>Touchscreen peripherals</li><li>Power / battery optimization</li><li>Rapid prototyping</li></ul></div>
+      <div class="skill-group"><h3 data-i18n="skills.3">[systems_and_tools]</h3><ul class="chips" data-i18n="skills.3.list"><li>Linux (Ubuntu)</li><li>Shell scripting</li><li>Git &amp; GitHub</li><li>Docker</li><li>Godot</li><li>Ollama</li><li>Jira / Scrum</li><li>SolidWorks CAD</li></ul></div>
+      <div class="skill-group"><h3 data-i18n="skills.4">[practice]</h3><ul class="chips" data-i18n="skills.4.list"><li>Object-oriented design</li><li>Data structures</li><li>Relational databases</li><li>LLM output evaluation &amp; QA</li><li>Debugging on real hardware</li></ul></div>
     </div>
   </section>
 
   <section id="experience" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ tail experience.log</p>
+    <p class="prompt" data-i18n="exp.prompt"><b>bryan@fit</b>:<i>~</i>$ tail experience.log</p>
     <ol class="log">
       <li>
         <div class="when">2025-08 → 2026-09</div>
         <div class="what">
-          <h3>AI Model Trainer <span class="org">· Handshake AI (contract, remote)</span></h3>
-          <ul>
+          <h3 data-i18n="exp.1.title">AI Model Trainer <span class="org">· Handshake AI (contract, remote)</span></h3>
+          <ul data-i18n="exp.1.list">
             <li>Evaluated and graded large-language-model outputs against detailed rubrics for correctness, reasoning and instruction-following to produce training and validation data.</li>
             <li>Reviewed ~100 model responses per week across coding, math, language and visual-pattern tasks.</li>
             <li>Completed a full internal/client project end to end; earned the <em>Model Validation 2 – Expert</em> credential (Credly).</li>
@@ -140,8 +141,8 @@
       <li>
         <div class="when">2025-07 → 2025-08</div>
         <div class="what">
-          <h3>Inventory Data &amp; Pricing Associate <span class="org">· ProPlay Games, Miami, FL</span></h3>
-          <ul>
+          <h3 data-i18n="exp.2.title">Inventory Data &amp; Pricing Associate <span class="org">· ProPlay Games, Miami, FL</span></h3>
+          <ul data-i18n="exp.2.list">
             <li>Priced trading-card inventory against live market data and recorded price, ID and condition for each card in the store database.</li>
             <li>Maintained accurate records for high-value inventory, processing hundreds of cards per week.</li>
           </ul>
@@ -151,48 +152,47 @@
   </section>
 
   <section id="education" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat education.txt</p>
+    <p class="prompt" data-i18n="edu.prompt"><b>bryan@fit</b>:<i>~</i>$ cat education.txt</p>
     <div class="out edu">
       <div>
         <h3>Florida Institute of Technology</h3>
-        <p class="muted">Melbourne, FL · B.S. Software Engineering · GPA 3.14 · expected May 2027</p>
-        <p><strong>Coursework:</strong> Operating Systems, Computer Graphics, Software Engineering, Software Testing, Intro to Project Management, Differential Equations &amp; Linear Algebra.</p>
+        <p class="muted" data-i18n="edu.school.meta">Melbourne, FL · B.S. Software Engineering · GPA 3.14 · expected May 2027</p>
+        <p data-i18n="edu.school.courses"><strong>Coursework:</strong> Operating Systems, Computer Graphics, Software Engineering, Software Testing, Intro to Project Management, Differential Equations &amp; Linear Algebra.</p>
       </div>
       <div>
-        <h3>Certifications</h3>
-        <ul>
+        <h3 data-i18n="edu.certs.title">Certifications</h3>
+        <ul data-i18n="edu.certs.list">
           <li>Model Validation 2 – Expert, Handshake AI (Credly)</li>
           <li>SolidProfessor Technical Certification (SolidWorks CAD), May 2021</li>
         </ul>
-        <p class="muted">U.S. citizen, authorized to work without sponsorship.</p>
+        <p class="muted" data-i18n="edu.work">U.S. citizen, authorized to work without sponsorship.</p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="doc">
-    <p class="prompt"><b>bryan@fit</b>:<i>~</i>$ cat contact.txt</p>
+    <p class="prompt" data-i18n="contact.prompt"><b>bryan@fit</b>:<i>~</i>$ cat contact.txt</p>
     <div class="contact">
       <a class="btn go" href="mailto:bryanbermudezpeppery@gmail.com">bryanbermudezpeppery@gmail.com</a>
-      <button class="btn" type="button" data-copy="bryanbermudezpeppery@gmail.com">copy email</button>
+      <button class="btn" type="button" data-copy="bryanbermudezpeppery@gmail.com" data-i18n="contact.copy">copy email</button>
       <a class="btn" href="https://github.com/Bryan1Bermudez" rel="noopener">github.com/Bryan1Bermudez</a>
       <a class="btn" href="https://www.linkedin.com/in/bryan-bermudez-097385308" rel="noopener">linkedin</a>
-      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download>resume.pdf</a>
+      <a class="btn" href="Bryan_Bermudez_Resume.pdf" download data-i18n="contact.resume">resume.pdf</a>
     </div>
-    <p class="muted">Melbourne, FL / Miami, FL · remote works too.</p>
+    <p class="muted" data-i18n="contact.where">Melbourne, FL / Miami, FL · remote works too.</p>
     <p class="prompt end"><b>bryan@fit</b>:<i>~</i>$ <span class="cursor"></span></p>
   </section>
 
-  <footer class="foot">© <span data-year></span> Bryan Bermudez · <a href="#top">back to top ↑</a></footer>
+  <footer class="foot">© <span data-year></span> Bryan Bermudez · <a href="#top" data-i18n="foot.top">back to top ↑</a></footer>
 </main>
 
 </div>
 
 <div class="statusbar">
   <span>⎇ main</span>
-  <span>✓ no issues</span>
+  <span data-i18n="status.issues">✓ no issues</span>
   <span class="grow">bryanbermudezpeppery@gmail.com</span>
   <span>Melbourne, FL</span>
-  <button class="theme-toggle" type="button" aria-label="Toggle light mode" title="Toggle light mode">◐</button>
 </div>
 
 <div class="lightbox" hidden>
@@ -201,6 +201,7 @@
 </div>
 
 <script src="data/projects.js?v=8"></script>
-<script src="js/main.js?v=6"></script>
+<script src="data/es.js?v=1"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

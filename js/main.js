@@ -42,7 +42,9 @@
   function firstSentence(s) {
     if (!s) return "";
     var m = s.match(/^.*?[.!?](\s|$)/);
-    return (m ? m[0] : s).trim();
+    var out = (m ? m[0] : s).trim();
+    if (out.length > 110) out = out.slice(0, 107).replace(/\s+\S*$/, "") + "…";
+    return out;
   }
   function yearOf(period) {
     var m = (period || "").match(/20\d\d/g);
@@ -105,41 +107,79 @@
     return card;
   }
 
+  // ---------- language
+  var LANG = "en";
+  try { LANG = localStorage.getItem("lang") || ((navigator.language || "").slice(0, 2) === "es" ? "es" : "en"); } catch (e) {}
+  if (!window.ES) LANG = "en";
+  function t(key, fallback) { return (LANG === "es" && window.ES && window.ES.ui[key]) || fallback; }
+  function localized(p) {
+    if (LANG !== "es" || !window.ES || !window.ES.projects[p.id]) return p;
+    var es = window.ES.projects[p.id], q = {};
+    for (var k in p) q[k] = p[k];
+    ["title", "period", "summary", "bullets"].forEach(function (k) { if (es[k]) q[k] = es[k]; });
+    if (es.links && p.links) q.links = p.links.map(function (l, i) { return { label: es.links[i] || l.label, href: l.href }; });
+    return q;
+  }
   var shown = (window.PROJECTS || []).filter(function (p) { return !p.hidden || PREVIEW; });
 
-  // ---------- cards
   var grid = document.querySelector("[data-projects]");
-  if (grid) shown.forEach(function (p) { grid.appendChild(projectCard(p)); });
-
-  // ---------- ls table
   var tbody = document.querySelector("[data-table] tbody");
-  if (tbody) shown.forEach(function (p) {
+  var tree = document.getElementById("tree");
+  var sub = tree && tree.querySelector(".sub");
+
+  function render() {
+  var list = shown.map(localized);
+  if (grid) { grid.innerHTML = ""; list.forEach(function (p) { grid.appendChild(projectCard(p)); }); }
+  if (tbody) { tbody.innerHTML = ""; list.forEach(function (p) {
     var tr = el("tr");
     var k = el("td", "k"); var a = el("a", null, p.id); a.href = "#project-" + p.id; k.appendChild(a); tr.appendChild(k);
     tr.appendChild(el("td", "w", firstSentence(p.summary)));
     tr.appendChild(el("td", "s", (p.tags || []).slice(0, 2).join(" · ")));
     tr.appendChild(el("td", "n", yearOf(p.period)));
     tbody.appendChild(tr);
-  });
-
-  // ---------- file tree entries
-  var tree = document.getElementById("tree");
-  var sub = tree && tree.querySelector(".sub");
+  }); }
   if (sub) {
+    tree.querySelectorAll(".proj").forEach(function (n) { n.parentNode.removeChild(n); });
     var after = sub;
-    shown.forEach(function (p) {
+    list.forEach(function (p) {
       var li = el("li", "file proj");
       var a = el("a", null, p.id + (EXT[p.category] || ".md")); a.href = "#project-" + p.id;
       li.appendChild(a);
       after.insertAdjacentElement("afterend", li); after = li;
     });
   }
+  }
+  render();
+
+  // ---------- static text: remember the English, swap in Spanish
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  i18nNodes.forEach(function (n) { n.dataset.en = n.innerHTML; });
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    i18nNodes.forEach(function (n) {
+      var es = window.ES && window.ES.ui[n.dataset.i18n];
+      n.innerHTML = (LANG === "es" && es) ? es : n.dataset.en;
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === LANG); });
+    flag = document.querySelector("[data-flag]");
+    render();
+    wireCards();
+    applyFilter(currentCat);
+  }
+  var langToggle = document.querySelector(".lang-toggle");
+  if (langToggle) langToggle.addEventListener("click", function () {
+    LANG = LANG === "es" ? "en" : "es";
+    try { localStorage.setItem("lang", LANG); } catch (e) {}
+    applyLang();
+  });
 
   // ---------- filters
   var filterBar = document.querySelector("[data-filters]");
   var emptyNote = document.querySelector("[data-empty]");
   var flag = document.querySelector("[data-flag]");
+  var currentCat = "all";
   function applyFilter(cat) {
+    currentCat = cat;
     var count = 0;
     Array.prototype.forEach.call(grid ? grid.children : [], function (c) {
       var hide = cat !== "all" && c.dataset.category !== cat;
@@ -147,7 +187,8 @@
       if (!hide) count++;
     });
     if (emptyNote) emptyNote.hidden = count > 0;
-    if (flag) flag.textContent = "--" + cat;
+    var btn = filterBar && filterBar.querySelector('[data-filter="' + cat + '"]');
+    if (flag) flag.textContent = btn ? btn.textContent : "--" + cat;
   }
   if (filterBar && grid) {
     filterBar.querySelectorAll("[data-filter]").forEach(function (b) {
@@ -191,8 +232,12 @@
         treeLinks.forEach(function (a) { a.parentNode.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    if (grid) Array.prototype.forEach.call(grid.children, function (c) { cardSpy.observe(c); });
   }
+  function wireCards() {
+    if (typeof cardSpy === "undefined" || !grid) return;
+    Array.prototype.forEach.call(grid.children, function (c) { cardSpy.observe(c); });
+  }
+  wireCards();
 
   // ---------- copy email
   document.querySelectorAll("[data-copy]").forEach(function (b) {
@@ -200,7 +245,7 @@
     b.addEventListener("click", function () {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(b.dataset.copy).then(function () {
-        b.textContent = "copied ✓";
+        b.textContent = t("copied", "copied ✓");
         setTimeout(function () { b.textContent = label; }, 1600);
       });
     });
@@ -227,6 +272,8 @@
     if (!box) return;
     box.hidden = true; boxBody.innerHTML = ""; document.body.style.overflow = "";
   }
+  if (LANG === "es") applyLang(); else document.querySelectorAll("[data-lang]").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === "en"); });
+
   if (box) {
     box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lightbox-close")) closeLightbox(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
